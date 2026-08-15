@@ -1,0 +1,6 @@
+@CreditRewards.API_HostAddress = http://localhost:5038
+
+GET {{CreditRewards.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

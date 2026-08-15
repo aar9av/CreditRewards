@@ -1,0 +1,87 @@
+# This file tells git which files and folders to ignore in version control
+
+# Instructions folder - AI guidelines (local only)
+Instructions/
+
+# Build Results
+bin/
+obj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+.vsconfig
+
+# ReSharper
+.idea/
+*.sln.iml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+*.lock.json
+
+# Test Results
+TestResults/
+*.trx
+*.coverage
+
+# OS
+.DS_Store
+Thumbs.db
+
+# User-specific files
+*.suo
+*.sln.user
+
+# Environment files
+.env
+.env.local
+appsettings.Local.json
+
+# Entity Framework
+*.db
+*.sqlite
+*.sqlite3
+
+# Rider
+.rider/
+
+# Local database backups
+*.bak
+
+# Node modules (if using npm/yarn)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Misc
+*.swp
+*~
+.tmp/
+
+# Azure
+.azure/
+PublishSettings/
