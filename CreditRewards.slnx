@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="CreditRewards.API/CreditRewards.API.csproj" />
-  <Project Path="CreditRewards.Core/CreditRewards.Core.csproj" />
-  <Project Path="CreditRewards.Data/CreditRewards.Data.csproj" />
-</Solution>

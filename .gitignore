@@ -1,7 +1,10 @@
 # This file tells git which files and folders to ignore in version control
 
-# Instructions folder - AI guidelines (local only)
-Instructions/
+# Local AI instruction files
+.instructions.md
+.instrustions.md
+.github/copilot-instructions.md
+.github/
 
 # Build Results
 bin/
