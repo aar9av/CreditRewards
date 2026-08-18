@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:CreditRewards.UI.Helpers"
+             xmlns:local="clr-namespace:CreditRewards.UI.Controller"
+             x:Class="CreditRewards.UI.Controller.RewardsPage"
+             BackgroundColor="{StaticResource PageBackground}"
+             Shell.NavBarIsVisible="True"
+             Title="{Binding Name}">
+
+    <ContentPage.Resources>
+        <local:NullToBoolConverter x:Key="IsNullConverter" />
+        <local:NullToBoolConverter x:Key="IsNotNullConverter" Invert="True" />
+    </ContentPage.Resources>
+
+    <Grid VerticalOptions="Center" HorizontalOptions="Center" RowSpacing="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Center">
+            <Image Source="{Binding Logo}" 
+                   WidthRequest="120" 
+                   HeightRequest="120"
+                   IsVisible="{Binding Logo, Converter={StaticResource IsNotNullConverter}}" />
+            
+            <Label Text="{x:Static helpers:IconFont.Loyalty}" 
+                   FontFamily="MaterialIcons" 
+                   FontSize="120" 
+                   TextColor="{StaticResource ActionPrimary}"
+                   HorizontalTextAlignment="Center" 
+                   VerticalTextAlignment="Center"
+                   IsVisible="{Binding Logo, Converter={StaticResource IsNullConverter}}" />
+        </Grid>
+
+        <Label Grid.Row="1" 
+               Text="{Binding Name}" 
+               FontSize="32" 
+               FontAttributes="Bold" 
+               TextColor="{StaticResource TextPrimary}"
+               HorizontalTextAlignment="Center" />
+    </Grid>
+
+</ContentPage>

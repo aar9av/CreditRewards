@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreditRewards - Optimize your rewards with AI</title>
+  <style>
+    :root {
+      --bg-dark: #0B0B12;
+      --card-bg: #161823;
+      --card-bg-elevated: #1F2232;
+      --primary-accent: #5B7CFF;
+      --purple-accent: #7C3AED;
+      --purple-light: #C4B5FD;
+      --text-main: #F5F3FF;
+      --text-muted: #9CA3AF;
+      --text-sub: #A78BFA;
+      --border-color: rgba(124, 58, 237, 0.18);
+      --success: #10B981;
+      --danger: #EF4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* Login View */
+    #login-view {
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 30%, rgba(91, 124, 255, 0.08) 0%, rgba(11, 11, 18, 1) 70%);
+    }
+
+    .login-container {
+      max-width: 420px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .app-logo-svg {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 8px 24px rgba(91, 124, 255, 0.3));
+    }
+
+    .login-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+      font-size: 17px;
+      color: var(--purple-light);
+      opacity: 0.95;
+      margin-bottom: 36px;
+    }
+
+    .google-btn {
+      width: 100%;
+      max-width: 350px;
+      height: 60px;
+      background-color: var(--primary-accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(91, 124, 255, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .google-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(91, 124, 255, 0.5);
+      background-color: #4c6ee6;
+    }
+
+    .google-btn:active {
+      transform: translateY(0);
+    }
+
+    .google-icon {
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      padding: 2px;
+    }
+
+    /* Dashboard View */
+    #dashboard-view {
+      flex-direction: column;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .dash-logo-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dash-logo-title svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 22px;
+      background-color: #1B1A2A;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background-color 0.2s;
+    }
+
+    .icon-btn:hover {
+      background-color: #27263c;
+    }
+
+    .dash-subtitle {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 24px 0 16px;
+      color: var(--text-main);
+    }
+
+    /* Category Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .category-card {
+      background-color: var(--card-bg);
+      border-radius: 18px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .category-card:hover {
+      background-color: var(--card-bg-elevated);
+      border-color: var(--border-color);
+      transform: translateY(-2px);
+    }
+
+    .cat-icon {
+      font-size: 32px;
+    }
+
+    .cat-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Spend Banner */
+    .spend-banner {
+      background: linear-gradient(135deg, #1E1B4B 0%, #17172A 100%);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .spend-info h4 {
+      font-size: 15px;
+      color: var(--purple-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .spend-info .amount {
+      font-size: 36px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .add-card-btn {
+      background-color: var(--primary-accent);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .add-card-btn:hover {
+      background-color: #4a6ceb;
+      transform: scale(1.03);
+    }
+
+    /* Cards Section */
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .cards-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .credit-card-item {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .credit-card-item:hover {
+      border-color: rgba(91, 124, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .card-bank {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 4px;
+    }
+
+    .badge-reward {
+      background: rgba(124, 58, 237, 0.25);
+      color: #C4B5FD;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(124, 58, 237, 0.4);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 24px;
+    }
+
+    .card-benefit {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card-benefit strong {
+      color: var(--success);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #161823;
+      border-radius: 20px;
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      background: #0B0B12;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary-accent);
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      background: #27263C;
+      color: #FFF;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      flex: 1;
+      background: var(--primary-accent);
+      color: #FFF;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LOGIN VIEW -->
+  <div id="login-view" class="view active">
+    <div class="login-container">
+      <svg class="app-logo-svg" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cardGlow" x1="0%" x2="100%" y1="0%" y2="100%">
+            <stop offset="0%" stop-color="#8B5CF6"/>
+            <stop offset="100%" stop-color="#4F46E5"/>
+          </linearGradient>
+        </defs>
+        <circle cx="256" cy="256" r="190" fill="url(#cardGlow)"/>
+        <rect x="146" y="170" width="220" height="170" rx="30" fill="#F5F3FF"/>
+        <rect x="175" y="212" width="160" height="17" rx="8.5" fill="#C4B5FD"/>
+        <rect x="175" y="250" width="125" height="17" rx="8.5" fill="#C4B5FD" opacity="0.85"/>
+        <circle cx="332" cy="268" r="18" fill="#8B5CF6"/>
+        <path d="M200 316h112c10.5 0 19 8.5 19 19v6H181v-6c0-10.5 8.5-19 19-19z" fill="#F5F3FF" opacity="0.92"/>
+      </svg>
+
+      <h1 class="login-title">Credit Rewards</h1>
+      <p class="login-subtitle">Optimize your rewards with AI</p>
+
+      <button id="google-login-btn" class="google-btn" onclick="navigateToDashboard()">
+        <svg class="google-icon" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.7 1.22 9.19 3.6l6.85-6.85C35.91 2.56 30.52 0 24 0 14.61 0 6.51 5.38 2.56 13.22l7.98 6.2C12.09 14.18 17.54 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.5 24.5c0-1.62-.15-3.18-.42-4.68H24v9h12.7c-.55 2.94-2.22 5.44-4.73 7.1l7.68 5.96C43.8 36.15 46.5 30.8 46.5 24.5z"/>
+          <path fill="#FBBC05" d="M32.97 36.9c-2.02 1.36-4.6 2.16-8.97 2.16-6.63 0-12.24-4.46-14.22-10.46l-8.08 6.28C4.35 42.9 13.38 48 24 48c7.2 0 13.24-2.37 17.68-6.46l-8.71-4.64z"/>
+          <path fill="#34A853" d="M9.8 28.6A14.44 14.44 0 0 1 9.3 24c0-1.64.29-3.23.8-4.6L2.12 13.1A23.9 23.9 0 0 0 0 24c0 3.83.9 7.45 2.5 10.65l7.3-5.38z"/>
+        </svg>
+        <span>Login with Google</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. DASHBOARD VIEW -->
+  <div id="dashboard-view" class="view">
+    <header class="dash-header">
+      <div class="dash-logo-title">
+        <svg viewBox="0 0 512 512" fill="none">
+          <circle cx="256" cy="256" r="190" fill="#5B7CFF"/>
+          <rect x="146" y="170" width="220" height="170" rx="30" fill="#F5F3FF"/>
+          <rect x="175" y="212" width="160" height="17" rx="8.5" fill="#7C3AED"/>
+        </svg>
+        <span>Credit Rewards</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" title="Sync Cloud">☁</button>
+        <button class="icon-btn" title="Share">↗</button>
+        <button class="icon-btn" onclick="navigateToLogin()" title="Logout / Switch Account">↩</button>
+      </div>
+    </header>
+
+    <h2 class="dash-subtitle">Optimize Your Rewards</h2>
+
+    <!-- Categories -->
+    <div class="category-grid">
+      <div class="category-card">
+        <span class="cat-icon">🛍️</span>
+        <span class="cat-label">Shopping</span>
+      </div>
+      <div class="category-card">
+        <span class="cat-icon">🎬</span>
+        <span class="cat-label">Movies</span>
+      </div>
+      <div class="category-card">
+        <span class="cat-icon">✈️</span>
+        <span class="cat-label">Travel</span>
+      </div>
+      <div class="category-card">
+        <span class="cat-icon">🍽️</span>
+        <span class="cat-label">Dining</span>
+      </div>
+    </div>
+
+    <!-- Spends Banner -->
+    <div class="spend-banner">
+      <div class="spend-info">
+        <h4>Estimated Monthly Rewards</h4>
+        <div class="amount">₹ 4,850</div>
+      </div>
+      <button class="add-card-btn" onclick="openAddCardModal()">
+        <span>+ Add New Card</span>
+      </button>
+    </div>
+
+    <!-- Active Cards List -->
+    <h3 class="section-title">Your Credit Cards & Best Recommendations</h3>
+    <div class="cards-list" id="cards-container">
+      <div class="credit-card-item">
+        <div class="card-top">
+          <div>
+            <div class="card-bank">HDFC Bank</div>
+            <div class="card-name">Regalia Gold</div>
+          </div>
+          <span class="badge-reward">6.6% Reward</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-benefit">Best for: <strong>Travel & Dining</strong></div>
+          <div style="font-size:12px; color:#A78BFA;">Limit: ₹5,00,000</div>
+        </div>
+      </div>
+
+      <div class="credit-card-item">
+        <div class="card-top">
+          <div>
+            <div class="card-bank">State Bank of India</div>
+            <div class="card-name">SBI Cashback Card</div>
+          </div>
+          <span class="badge-reward">5.0% Direct</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-benefit">Best for: <strong>Online Spends</strong></div>
+          <div style="font-size:12px; color:#A78BFA;">Limit: ₹2,50,000</div>
+        </div>
+      </div>
+
+      <div class="credit-card-item">
+        <div class="card-top">
+          <div>
+            <div class="card-bank">Axis Bank</div>
+            <div class="card-name">Axis Atlas</div>
+          </div>
+          <span class="badge-reward">4x EDGE Miles</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-benefit">Best for: <strong>Flights & Hotels</strong></div>
+          <div style="font-size:12px; color:#A78BFA;">Limit: ₹4,00,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CARD MODAL -->
+  <div id="add-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 class="modal-title">Add New Credit Card</h3>
+      <form id="add-card-form" onsubmit="handleAddCard(event)">
+        <div class="form-group">
+          <label>Bank Name</label>
+          <input type="text" id="bank-input" placeholder="e.g. ICICI Bank, HDFC Bank" required>
+        </div>
+        <div class="form-group">
+          <label>Card Name</label>
+          <input type="text" id="card-input" placeholder="e.g. Coral, Millennia" required>
+        </div>
+        <div class="form-group">
+          <label>Reward Type</label>
+          <select id="reward-input">
+            <option value="5% Cashback">5% Cashback</option>
+            <option value="4x Reward Points">4x Reward Points</option>
+            <option value="2% Fuel Surcharge">2% Fuel Surcharge</option>
+            <option value="Lounge & Travel">Lounge & Travel</option>
+          </select>
+        </div>
+        <div class="modal-btns">
+          <button type="button" class="btn-cancel" onclick="closeAddCardModal()">Cancel</button>
+          <button type="submit" class="btn-save">Add Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function navigateToDashboard() {
+      document.getElementById('login-view').classList.remove('active');
+      document.getElementById('dashboard-view').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToLogin() {
+      document.getElementById('dashboard-view').classList.remove('active');
+      document.getElementById('login-view').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAddCardModal() {
+      document.getElementById('add-modal').classList.add('open');
+    }
+
+    function closeAddCardModal() {
+      document.getElementById('add-modal').classList.remove('open');
+    }
+
+    function handleAddCard(e) {
+      e.preventDefault();
+      const bank = document.getElementById('bank-input').value;
+      const card = document.getElementById('card-input').value;
+      const reward = document.getElementById('reward-input').value;
+
+      const container = document.getElementById('cards-container');
+      const newCard = document.createElement('div');
+      newCard.className = 'credit-card-item';
+      newCard.innerHTML = `
+        <div class="card-top">
+          <div>
+            <div class="card-bank">${bank}</div>
+            <div class="card-name">${card}</div>
+          </div>
+          <span class="badge-reward">${reward}</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-benefit">Status: <strong>Active</strong></div>
+          <div style="font-size:12px; color:#A78BFA;">Custom Card</div>
+        </div>
+      `;
+      container.appendChild(newCard);
+      closeAddCardModal();
+      document.getElementById('add-card-form').reset();
+    }
+  </script>
+</body>
+</html>

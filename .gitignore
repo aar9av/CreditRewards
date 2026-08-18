@@ -88,3 +88,6 @@ yarn.lock
 # Azure
 .azure/
 PublishSettings/
+
+# Personal notes/cheat sheets
+DOTNET_COMMANDS.md

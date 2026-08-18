@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CreditRewards.AI/CreditRewards.AI.csproj" />
+  <Project Path="CreditRewards.API/CreditRewards.API.csproj" />
+  <Project Path="CreditRewards.Data/CreditRewards.Data.csproj" />
+  <Project Path="CreditRewards.Service/CreditRewards.Service.csproj" />
+  <Project Path="CreditRewards.UI/CreditRewards.UI.csproj" />
+</Solution>

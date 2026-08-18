@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:CreditRewards.UI.Controller"
+             xmlns:helpers="clr-namespace:CreditRewards.UI.Helpers"
+             x:Class="CreditRewards.UI.Controller.DashboardPage"
+             x:Name="DashboardRoot"
+             BackgroundColor="{StaticResource PageBackground}"
+             Shell.NavBarIsVisible="False">
+             
+    <ContentPage.Resources>
+        <local:BoolToEyeIconConverter x:Key="BoolToEyeIconConverter" />
+        <local:NullToBoolConverter x:Key="IsNullConverter" />
+        <local:NullToBoolConverter x:Key="IsNotNullConverter" Invert="True" />
+        <local:LimitTextConverter x:Key="LimitTextConverter" />
+        <local:ColorToGradientConverter x:Key="ColorToGradientConverter" />
+        <local:ColorToSolidBrushConverter x:Key="ColorToSolidBrushConverter" />
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*"
+              RowSpacing="18">
+            <Grid.Padding>
+                <OnPlatform x:TypeArguments="Thickness">
+                    <On Platform="Android" Value="20,24,20,16" />
+                    <On Platform="WinUI" Value="20,18,20,16" />
+                </OnPlatform>
+            </Grid.Padding>
+                <Grid Grid.Row="0"
+                      ColumnDefinitions="*,Auto"
+                      Padding="0,8,0,0">
+                        <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                                <Label Text="{Binding Source={x:Reference DashboardRoot}, Path=Greeting}"
+                                       FontSize="{Binding HeaderFont}"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}"
+                                       VerticalTextAlignment="Center"/>
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Grid.Column="1"
+                                               Spacing="16"
+                                               HorizontalOptions="End">
+                                <Border WidthRequest="{Binding IconButtonSize}"
+                                        HeightRequest="{Binding IconButtonSize}"
+                                        StrokeThickness="0"
+                                        Background="{StaticResource SurfaceTertiary}"
+                                        StrokeShape="RoundRectangle 999">
+                                        <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnLogoutClicked"/>
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{x:Static helpers:IconFont.Logout}"
+                                               FontFamily="MaterialIcons"
+                                               FontSize="{Binding IconButtonFont}"
+                                               TextColor="{StaticResource TextPrimary}"
+                                               HorizontalTextAlignment="Center"
+                                               VerticalTextAlignment="Center"/>
+                                </Border>
+                        </HorizontalStackLayout>
+                </Grid>
+
+                <Label Grid.Row="1"
+                       Text="Optimize Your Rewards"
+                       FontSize="{Binding SubHeaderFont}"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"
+                       Margin="0,4,0,0"/>
+
+                <ScrollView Grid.Row="2"
+                            VerticalScrollBarVisibility="Default"
+                            HorizontalScrollBarVisibility="Never">
+                        <VerticalStackLayout Spacing="18">
+                                <FlexLayout BindableLayout.ItemsSource="{Binding Source={x:Reference DashboardRoot}, Path=Categories}"
+                                            Wrap="Wrap"
+                                            Direction="Row"
+                                            JustifyContent="Start"
+                                            AlignItems="Start">
+                                        <BindableLayout.ItemTemplate>
+                                                <DataTemplate>
+                                                        <Border WidthRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.CategoryCardSize}"
+                                                                HeightRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.CategoryCardSize}"
+                                                                Padding="8"
+                                                                Background="{StaticResource SurfaceSecondary}"
+                                                                StrokeThickness="0"
+                                                                StrokeShape="RoundRectangle 18"
+                                                                Margin="0,0,12,12">
+                                                                <Border.GestureRecognizers>
+                                                                        <TapGestureRecognizer Tapped="OnCategoryTapped" />
+                                                                </Border.GestureRecognizers>
+                                                                <VerticalStackLayout HorizontalOptions="Center"
+                                                                                     VerticalOptions="Center"
+                                                                                     Spacing="8">
+                                                                        <Grid>
+                                                                                <Image Source="{Binding Logo}"
+                                                                                       WidthRequest="24"
+                                                                                       HeightRequest="24"
+                                                                                       IsVisible="{Binding Logo, Converter={StaticResource IsNotNullConverter}}"/>
+                                                                                <Label Text="{x:Static helpers:IconFont.Category}"
+                                                                                       FontFamily="MaterialIcons"
+                                                                                       FontSize="24"
+                                                                                       TextColor="{StaticResource ActionPrimary}"
+                                                                                       HorizontalTextAlignment="Center"
+                                                                                       VerticalTextAlignment="Center"
+                                                                                       IsVisible="{Binding Logo, Converter={StaticResource IsNullConverter}}"/>
+                                                                        </Grid>
+                                                                        <Label Text="{Binding Name}"
+                                                                               FontSize="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.CategoryLabelFont}"
+                                                                               TextColor="{StaticResource TextPrimary}"
+                                                                               HorizontalTextAlignment="Center"
+                                                                               FontAttributes="Bold"/>
+                                                                </VerticalStackLayout>
+                                                        </Border>
+                                                </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                </FlexLayout>
+
+                                <Label Text="Your Credit Cards"
+                                       FontSize="{Binding SectionTitleFont}"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}"
+                                       Margin="0,12,0,0"/>
+
+                                <FlexLayout BindableLayout.ItemsSource="{Binding Source={x:Reference DashboardRoot}, Path=UserCards}"
+                                            Wrap="Wrap"
+                                            Direction="Row"
+                                            JustifyContent="Center"
+                                            AlignItems="Start">
+                                        <BindableLayout.EmptyViewTemplate>
+                                                <DataTemplate>
+                                                        <Grid MinimumWidthRequest="{Binding Source={x:Reference DashboardRoot}, Path=Width}" Margin="0,40,0,0">
+                                                                <Border StrokeThickness="0"
+                                                                        Background="{StaticResource BrandGradient}"
+                                                                        StrokeShape="RoundRectangle 24"
+                                                                        HorizontalOptions="Center"
+                                                                        VerticalOptions="Center"
+                                                                        HeightRequest="48"
+                                                                        Padding="24,0">
+                                                                        <Border.Shadow>
+                                                                                <Shadow Brush="{StaticResource AccentPurpleBrush}" Offset="0,4" Radius="10" Opacity="0.4"/>
+                                                                        </Border.Shadow>
+                                                                        <Border.GestureRecognizers>
+                                                                                <TapGestureRecognizer Tapped="OnAddNewCardClicked"/>
+                                                                        </Border.GestureRecognizers>
+                                                                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center" HorizontalOptions="Center">
+                                                                                <Label Text="{x:Static helpers:IconFont.Add}" FontFamily="MaterialIcons" FontSize="20" TextColor="{StaticResource TextOnPrimary}" VerticalTextAlignment="Center"/>
+                                                                                <Label Text="Add your first card" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource TextOnPrimary}" VerticalTextAlignment="Center"/>
+                                                                        </HorizontalStackLayout>
+                                                                </Border>
+                                                        </Grid>
+                                                </DataTemplate>
+                                        </BindableLayout.EmptyViewTemplate>
+                                        <BindableLayout.ItemTemplate>
+                                                <DataTemplate>
+                                                        <Border WidthRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.CardWidth}"
+                                                                HeightRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.CardHeight}"
+                                                                StrokeThickness="0"
+                                                                Background="{Binding CardThemeHex, Converter={StaticResource ColorToGradientConverter}}"
+                                                                StrokeShape="RoundRectangle 24"
+                                                                Padding="20"
+                                                                Margin="8,8,8,16">
+                                                                <Border.Shadow>
+                                                                        <Shadow Brush="{Binding CardThemeHex, Converter={StaticResource ColorToSolidBrushConverter}}" Offset="0,6" Radius="12" Opacity="0.4"/>
+                                                                </Border.Shadow>
+                                                                <Grid RowDefinitions="Auto,*,Auto">
+                                                                        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" VerticalOptions="Start">
+                                                                                <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                                                                                        <Grid VerticalOptions="Center">
+                                                                                                <Image Source="{Binding BankLogo}" WidthRequest="28" HeightRequest="28" VerticalOptions="Center" IsVisible="{Binding BankLogo, Converter={StaticResource IsNotNullConverter}}" />
+                                                                                                <Label Text="{x:Static helpers:IconFont.CreditCard}" FontFamily="MaterialIcons" FontSize="28" TextColor="#E0E0E0" VerticalTextAlignment="Center" IsVisible="{Binding BankLogo, Converter={StaticResource IsNullConverter}}" />
+                                                                                        </Grid>
+                                                                                        <Label Text="{Binding Bank}" FontSize="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.CardSubtitleFont}" TextColor="#E0E0E0" VerticalTextAlignment="Center"/>
+                                                                                </HorizontalStackLayout>
+                                                                                <Border Grid.Column="2" WidthRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.IconButtonSmallSize}" HeightRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.IconButtonSmallSize}" Background="Transparent" StrokeShape="RoundRectangle 4" StrokeThickness="0" IsVisible="{Binding Limit, Converter={StaticResource IsNotNullConverter}}">
+                                                                                        <Border.GestureRecognizers>
+                                                                                                <TapGestureRecognizer Tapped="OnToggleLimitClicked"/>
+                                                                                        </Border.GestureRecognizers>
+                                                                                        <Label Text="{Binding IsShown, Converter={StaticResource BoolToEyeIconConverter}}" FontFamily="MaterialIcons" FontSize="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.EyeIconFont}" TextColor="#E0E0E0" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                                                                </Border>
+                                                                        </Grid>
+                                                                        <Label Grid.Row="1" Text="{Binding CardName}" FontSize="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.CardTitleFont}" FontAttributes="Bold" TextColor="White" VerticalOptions="Start" Margin="0,8,0,0"/>
+                                                                        <Grid Grid.Row="2" ColumnDefinitions="*, Auto" VerticalOptions="End">
+                                                                                <Label Grid.Column="0" Text="Limit: xx,xxx INR" FontSize="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.CardSubtitleFont}" TextColor="#E0E0E0" VerticalOptions="Center">
+                                                                                        <Label.Triggers>
+                                                                                                <DataTrigger TargetType="Label" Binding="{Binding IsShown}" Value="True">
+                                                                                                        <Setter Property="Text" Value="{Binding Limit, StringFormat='Limit: {0:N0} INR'}" />
+                                                                                                </DataTrigger>
+                                                                                                <DataTrigger TargetType="Label" Binding="{Binding Limit, Converter={StaticResource IsNullConverter}}" Value="True">
+                                                                                                        <Setter Property="Text" Value="Limit: -" />
+                                                                                                </DataTrigger>
+                                                                                        </Label.Triggers>
+                                                                                </Label>
+                                                                                <Border Grid.Column="1" WidthRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.DeleteButtonSize}" HeightRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.DeleteButtonSize}" Background="Transparent" StrokeShape="RoundRectangle 4" StrokeThickness="0">
+                                                                                        <Border.GestureRecognizers>
+                                                                                                <TapGestureRecognizer Tapped="OnDeleteCardClicked"/>
+                                                                                        </Border.GestureRecognizers>
+                                                                                        <Label Text="{x:Static helpers:IconFont.Delete}" FontFamily="MaterialIcons" FontSize="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.DeleteFont}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" TextColor="{StaticResource DangerRed}"/>
+                                                                                </Border>
+                                                                        </Grid>
+                                                                </Grid>
+                                                        </Border>
+                                                </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                </FlexLayout>
+                        </VerticalStackLayout>
+                </ScrollView>
+
+                <Grid Grid.Row="2"
+                                HorizontalOptions="End"
+                                VerticalOptions="End"
+                                Margin="0,0,8,8">
+                        <Border WidthRequest="{Binding FabSize}"
+                                HeightRequest="{Binding FabSize}"
+                                Background="{StaticResource BrandGradient}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 999">
+                                <Border.Shadow>
+                                        <Shadow Brush="{StaticResource AccentPurpleBrush}"
+                                                Offset="0,4"
+                                                Radius="14"
+                                                Opacity="0.5"/>
+                                </Border.Shadow>
+                                <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnAddNewCardClicked"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{x:Static helpers:IconFont.Add}"
+                                       FontFamily="MaterialIcons"
+                                       FontSize="{Binding FabFont}"
+                                       TextColor="{StaticResource TextOnPrimary}"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center"/>
+                        </Border>
+                </Grid>
+        </Grid>
+
+        <!-- OVERLAY: Add Card Dialog -->
+        <Grid x:Name="AddCardOverlay"
+              IsVisible="False"
+              BackgroundColor="#D9000000"
+              InputTransparent="False">
+            <Border HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    WidthRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.AddCardWidth}"
+                    StrokeThickness="0"
+                    Background="{StaticResource DialogBackground}"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="22,18,22,20"
+                    Margin="20">
+                <VerticalStackLayout Spacing="18">
+                    <Grid Padding="0,6,0,0">
+                        <Label Text="Add New Card"
+                               FontSize="{Binding DialogTitleFont}"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center"/>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="12">
+                        <!-- Search Section -->
+                        <Border Background="{StaticResource SurfaceSecondary}" StrokeThickness="1" Stroke="{StaticResource AccentPurpleBrightBrush}" StrokeShape="RoundRectangle 12" Padding="16,0" HeightRequest="50">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry x:Name="CardSearchEntry" Grid.Column="0" Placeholder="Search card by name..." PlaceholderColor="{StaticResource TextSubtle}" TextColor="{StaticResource TextPrimary}" BackgroundColor="Transparent" TextChanged="OnCardSearchTextChanged" ReturnCommand="{Binding SearchCommand}" ReturnType="Search" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{x:Static helpers:IconFont.Search}" FontFamily="MaterialIcons" FontSize="20" TextColor="{StaticResource TextSubtle}" VerticalOptions="Center" Margin="8,0,0,0">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnCardSearchButtonPressed" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+                        </Border>
+
+                        <Grid MaximumHeightRequest="120" IsVisible="False" x:Name="SearchSuggestionsContainer">
+                            <CollectionView x:Name="CardSearchSuggestionsList"
+                                            SelectionMode="Single"
+                                            SelectionChanged="OnCardSuggestionSelected">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource SurfaceTertiary}" StrokeThickness="0" StrokeShape="RoundRectangle 8" Margin="0,2,0,2">
+                                            <Label Text="{Binding}" TextColor="{StaticResource TextPrimary}" Padding="12" FontSize="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.PickerFont}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Grid>
+
+                        <!-- Bank & Card Selectors -->
+                        <Border Background="{StaticResource SurfaceSecondary}" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,0" HeightRequest="50">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnBankPickerTapped"/>
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label x:Name="BankLabel" Text="Bank" TextColor="{StaticResource TextSubtle}" FontSize="{Binding PickerFont}" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="{x:Static helpers:IconFont.KeyboardArrowDown}" FontFamily="MaterialIcons" TextColor="{StaticResource TextSubtle}" VerticalOptions="Center" FontSize="24" InputTransparent="True"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="{StaticResource SurfaceSecondary}" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,0" HeightRequest="50">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCardPickerTapped"/>
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label x:Name="CardLabel" Text="Card" TextColor="{StaticResource TextSubtle}" FontSize="{Binding PickerFont}" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="{x:Static helpers:IconFont.KeyboardArrowDown}" FontFamily="MaterialIcons" TextColor="{StaticResource TextSubtle}" VerticalOptions="Center" FontSize="24" InputTransparent="True"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="{StaticResource SurfaceSecondary}" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,0" HeightRequest="50">
+                            <Entry x:Name="LimitEntry" Placeholder="Limit (Optional)" PlaceholderColor="{StaticResource TextSubtle}" FontSize="{Binding PickerFont}" TextColor="{StaticResource TextPrimary}" BackgroundColor="Transparent" Keyboard="Numeric" VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,12,0,0">
+                        <Border Background="Transparent"
+                                StrokeThickness="1"
+                                Stroke="{StaticResource SurfaceMuted}"
+                                StrokeShape="RoundRectangle 18"
+                                HeightRequest="{Binding ButtonHeight}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCancelAddCardClicked"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="Cancel"
+                                   FontSize="{Binding ButtonFont}"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+                        </Border>
+
+                        <Border x:Name="ConfirmAddCardBtn"
+                                Grid.Column="1"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                HeightRequest="{Binding ButtonHeight}"
+                                Background="{StaticResource SurfaceSecondary}"
+                                IsEnabled="False">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnConfirmAddCardClicked"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="Add Card"
+                                   FontSize="{Binding ButtonFont}"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- OVERLAY: Custom Selection Dialog -->
+        <Grid x:Name="SelectionOverlay"
+              IsVisible="False"
+              BackgroundColor="#D9000000"
+              InputTransparent="False">
+            <Border HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    WidthRequest="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.AddCardWidth}"
+                    MaximumHeightRequest="450"
+                    StrokeThickness="0"
+                    Background="{StaticResource DialogBackground}"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="22,18,22,20"
+                    Margin="20">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="16">
+                    <Label Grid.Row="0" x:Name="SelectionTitle" Text="Select Option" FontSize="{Binding DialogTitleFont}" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" HorizontalTextAlignment="Center"/>
+                    <CollectionView Grid.Row="1" x:Name="SelectionList" SelectionMode="Single" SelectionChanged="OnSelectionListChanged" VerticalOptions="FillAndExpand">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="Transparent" StrokeThickness="0" Padding="16" Margin="0,2">
+                                    <Label Text="{Binding}" TextColor="{StaticResource TextPrimary}" FontSize="{Binding Source={x:Reference DashboardRoot}, Path=BindingContext.PickerFont}"/>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Border Grid.Row="2" Background="Transparent" StrokeThickness="1" Stroke="{StaticResource SurfaceMuted}" StrokeShape="RoundRectangle 18" HeightRequest="{Binding ButtonHeight}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCancelSelectionClicked"/>
+                        </Border.GestureRecognizers>
+                        <Label Text="Cancel" FontSize="{Binding ButtonFont}" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

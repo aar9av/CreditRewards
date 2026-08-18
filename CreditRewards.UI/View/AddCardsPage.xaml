@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CreditRewards.UI.Controller.AddCardsPage"
+             BackgroundColor="#D9000000"
+             Shell.NavBarIsVisible="False">
+
+    <Grid Padding="22">
+        <Border HorizontalOptions="Fill"
+                MaximumWidthRequest="480"
+                StrokeThickness="0"
+                Background="{StaticResource DialogBackground}"
+                StrokeShape="RoundRectangle 28"
+                Padding="22,18,22,20"
+                VerticalOptions="Center">
+            <VerticalStackLayout Spacing="18">
+                <Grid Padding="0,6,0,0">
+                    <Label Text="Add New Card"
+                           FontSize="{Binding DialogTitleFont}"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center"/>
+                </Grid>
+
+                <VerticalStackLayout Spacing="12">
+                    <Picker Title="Bank"
+                            TitleColor="{StaticResource TextSubtle}"
+                            FontSize="{Binding PickerFont}"
+                            TextColor="{StaticResource TextPrimary}"
+                            BackgroundColor="Transparent"/>
+
+                    <Picker Title="Card"
+                            TitleColor="{StaticResource TextSubtle}"
+                            FontSize="{Binding PickerFont}"
+                            TextColor="{StaticResource TextPrimary}"
+                            BackgroundColor="Transparent"/>
+
+                    <Picker Title="Limit (Optional)"
+                            TitleColor="{StaticResource TextSubtle}"
+                            FontSize="{Binding PickerFont}"
+                            TextColor="{StaticResource TextPrimary}"
+                            BackgroundColor="Transparent"/>
+                </VerticalStackLayout>
+
+                <Button Text="✨ Refresh Banks &amp; Cards"
+                        FontSize="{Binding ButtonFont}"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextLight}"
+                        BackgroundColor="{StaticResource ActionSecondary}"
+                        CornerRadius="18"
+                        HeightRequest="{Binding RefreshButtonHeight}"
+                        Margin="0,4,0,0"/>
+
+                <Grid ColumnDefinitions="*,*"
+                        ColumnSpacing="18"
+                        Margin="0,6,0,0">
+                    <Button Grid.Column="0"
+                            Text="Cancel"
+                            FontSize="{Binding ButtonFont}"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextSubtle}"
+                            BackgroundColor="{StaticResource SurfaceMuted}"
+                            CornerRadius="18"
+                            HeightRequest="{Binding ButtonHeight}"
+                            Clicked="OnCancelClicked"/>
+
+                    <Button Grid.Column="1"
+                            Text="Add Card"
+                            FontSize="{Binding ButtonFont}"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextOnPrimary}"
+                            BackgroundColor="{StaticResource ActionPrimary}"
+                            CornerRadius="18"
+                            HeightRequest="{Binding ButtonHeight}"
+                            Clicked="OnAddCardClicked"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

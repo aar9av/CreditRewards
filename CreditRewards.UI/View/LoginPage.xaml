@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CreditRewards.UI.Controller.LoginPage"
+             BackgroundColor="{StaticResource PageBackground}"
+             Shell.NavBarIsVisible="False">
+
+       <Grid Padding="20"
+             RowDefinitions="*"
+             ColumnDefinitions="*">
+              <VerticalStackLayout Spacing="0"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   Margin="0, 0, 0, 0">
+
+                     <Image Source="app_logo.png"
+                            WidthRequest="{Binding LogoSize}"
+                            HeightRequest="{Binding LogoSize}"
+                            Aspect="AspectFit"
+                            Margin="0,0,0,16"/>
+
+                     <Label Text="Credit Reward"
+                            FontSize="{Binding TitleFont}"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextPrimary}"
+                            HorizontalTextAlignment="Center"
+                            Margin="0,0,0,4"/>
+
+                     <Label Text="Optimize your rewards with AI"
+                            FontSize="{Binding SubtitleFont}"
+                            TextColor="{StaticResource TextSecondary}"
+                            Opacity="0.95"
+                            HorizontalTextAlignment="Center"
+                            Margin="0,0,0,0"/>
+
+              </VerticalStackLayout>
+
+              <Border HorizontalOptions="Fill"
+                      VerticalOptions="End"
+                      MaximumWidthRequest="400"
+                      HeightRequest="{Binding LoginButtonHeight}"
+                      StrokeThickness="0"
+                      StrokeShape="RoundRectangle 30"
+                      Margin="30,0,30,45">
+                     <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                   <GradientStop Color="{StaticResource AccentPurpleBright}" Offset="0.0"/>
+                                   <GradientStop Color="{StaticResource AccentPurpleMid}" Offset="0.5"/>
+                                   <GradientStop Color="{StaticResource AccentIndigo}" Offset="1.0"/>
+                            </LinearGradientBrush>
+                     </Border.Background>
+                     <Border.Shadow>
+                            <Shadow Brush="{StaticResource AccentPurpleBrightBrush}"
+                                    Offset="0,4"
+                                    Radius="16"
+                                    Opacity="0.5"/>
+                     </Border.Shadow>
+                     <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnGoogleLoginClicked"/>
+                     </Border.GestureRecognizers>
+
+                     <Grid ColumnDefinitions="Auto,*"
+                           ColumnSpacing="14"
+                           Padding="24,0"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center">
+                            <Image Grid.Column="0"
+                                   Source="google_logo.png"
+                                   WidthRequest="{Binding GoogleIconSize}"
+                                   HeightRequest="{Binding GoogleIconSize}"
+                                   Aspect="AspectFit"/>
+
+                            <Label Grid.Column="1"
+                                   Text="Login with Google"
+                                   FontSize="{Binding LoginButtonFont}"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextOnPrimary}"
+                                   VerticalTextAlignment="Center"/>
+                     </Grid>
+              </Border>
+       </Grid>
+</ContentPage>
